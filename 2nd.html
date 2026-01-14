@@ -1,0 +1,88 @@
+<html>
+    <head>
+        <title>
+            form + javascript
+        </title>
+    </head>
+    <style>
+        #xyz {
+            display: flex;
+            justify-content: center;   
+            align-items: center;     
+            height: 100vh;             
+        }
+
+        .f {
+            
+            padding: 20px;
+            border: 1px solid #000;
+            border-radius: 15px;
+            height: 600px;
+            width: 500px;
+            font-size: 24;
+            font-family: 'Times New Roman', Times, serif;
+        }
+
+        .yz input {
+            width: 100%;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+
+    </style>
+<body>
+    <div id="xyz">
+        <form class="f">
+            <h1>Registration Form</h1>
+            <div class="yz">
+            Name : <br>
+            <input type="text" name="n"><br><br>
+            Age : <br>
+            <input type="text" name="a"><br><br>
+            Address : <br>
+            <input type="text" name="ad"><br><br>
+            Education : <br>
+            <input type="text" name="e"><br><br>
+            </div>
+            Gender : <br>
+            <input class="ab" type="radio" name="gender" value="male" checked> Male <br>
+            <input class="cd" type="radio" name="gender" value="female"> Female <br>
+            <input class="ef" type="radio" name="gender" value="other"> Other<br><br>
+            <button type="button" onclick="load()">
+                Submit
+            </button>
+        </form>    
+    </div>
+    <script>
+    function load(){
+
+var user = {
+    name: name.value,
+    email: email.value,
+    city: city.value,
+    gender: document.querySelector('input[name="gender"]:checked').value,
+    course: course.value
+};
+
+var req = new XMLHttpRequest();
+
+req.onreadystatechange = function(){
+    if(this.readyState == 4){
+
+        var arr = JSON.parse(localStorage.getItem("users")) || [];
+        arr.push(user);
+        localStorage.setItem("users", JSON.stringify(arr));
+
+        window.location.href = "list.html";
+    }
+};
+
+req.open("POST","dummy",true);
+req.send();
+}
+    </script>
+</body>
+</html>
